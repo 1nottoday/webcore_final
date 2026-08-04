@@ -30,11 +30,11 @@ const repairsText = repairsButton.querySelector("span");
     repairsGrid.classList.toggle("open");
       
   if (repairsGrid.classList.contains("open")) {
-    repairsImg.src = ".img/up.svg";
+    repairsImg.src = "img/up.svg";
     repairsText.innerText = "Скрыть";
   } 
   else {
-    repairsImg.src = ".img/down copy.svg";
+    repairsImg.src = "img/down.svg";
     repairsText.innerText = "Показать все";
       }
     });
@@ -59,6 +59,17 @@ const repairsSwiper = new Swiper("#repairsSwiper", {
         clickable: true,
     },
 });
+const pricesSwiper = new Swiper("#pricesSwiper", {
+    slidesPerView: "auto",
+    spaceBetween: 16,
+    pagination: {
+        el: "#pricesSwiper .swiper-pagination",
+        type: "bullets",
+        clickable: true,
+    },
+    slideClass: 'swiper-slide1',
+});
+
 
 const menuBtn = document.getElementById('menu-btn');
   const closeBtn = document.getElementById('menu-close-btn');

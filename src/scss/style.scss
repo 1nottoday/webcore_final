@@ -3,6 +3,11 @@
   src: url('/src/fonts/TTLakes-ExtraLight.ttf') format('truetype');
   font-weight: normal;
 }
+@font-face {
+  font-family: 'TTLakes-Medium';
+  src: url('/src/fonts/TTLakes-Medium\ \(1\).ttf') format('truetype');
+  font-weight: normal;
+}
 
 * {
   box-sizing: border-box;
@@ -160,6 +165,7 @@ body {
 .phone {
   font-size: 24px;
   font-weight: bold;
+  font-family: TTLakes-Medium;
   letter-spacing: 2px;
   text-decoration: none;
   color: #0e0f11;
@@ -393,7 +399,7 @@ body {
   height: 160px;
   width: 240px;
 }
-.add-on_repairs-inside.open { 
+.add-on_repairs.open { 
   max-height: 1000px;
   transition-duration: 200ms;
 }
@@ -483,6 +489,7 @@ body {
 }
 .prices__services {
   width: 100%;
+  border-collapse: collapse;
 }
 .prices__services thead th {
   text-align: left;
@@ -491,6 +498,7 @@ body {
   font-size: 14px;
   font-weight: normal;
   width: 100px;
+  border-bottom: none;
 }
 .prices__services thead th:nth-child(2) { text-align: center; width: 100px; }
 .prices__services thead th:nth-child(3) { text-align: center; width: 100px; }
@@ -510,6 +518,9 @@ body {
   background-color:rgba(255, 255, 255, 1);
   padding: 25px 20px;
   border-bottom: 1px solid #f0f0f0;
+  border-top: none;
+  border-left: none; 
+  border-right: none;
   vertical-align: middle;
   color: #333333;
   font-size: 16px
@@ -528,6 +539,7 @@ body {
 
 .prices__footer {
   margin-top: 30px;
+  margin-left: 20px;
 }
 
 .prices-note {
@@ -536,10 +548,12 @@ body {
   line-height: 1.5;
   max-width: 500px;
 }
-.prices .order-btn {
+.order-btn {
+  margin-left: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: TTLakes-Medium;
   font-size: 16px;
   font-weight: bold;
   line-height: 1.5;
@@ -562,6 +576,9 @@ body {
   gap: 20px;
   margin: 10px;
   }
+.prices-swiper {
+  display: none;
+}
 
 @media (max-width: 768px) {
   .picture_copy {
@@ -570,9 +587,116 @@ body {
   .container {
     margin-left: 0;
   }
-  .prices{
+  .prices__services {
     display: none;
   }
+  .prices-swiper {
+    display: block !important;
+    margin-bottom: 20px;
+    overflow: hidden;
+    padding: 16px 16px 40px 16px;
+  }
+  .price-card {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 20px 20px 16px 20px;
+    width: 260px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(248, 243, 243, 0.02);
+    border: 1px solid #eaeaea;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    
+  }
+  .price-service-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 0px;
+    padding-bottom: 12px;
+    opacity: 0.5;
+}
+  .price-servicemobile {
+    font-size: 14px;
+    color: #1b1c21;
+    font-weight: 500;
+    padding-bottom: 10px;
+  }
+  .price-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+  .price-label {
+    color: #7e7e82;
+    font-weight: 300;
+    font-size: 14px;
+}
+
+  .price-value {
+    color: #1b1c21;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+  .order-btn-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    margin-top: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1b1c21;
+    transition: opacity 0.2s;
+  
+  span {
+    margin-right: 4px;
+  }
+}
+  .prices-swiper .swiper-pagination {
+    position: relative;
+    margin-top: 16px;
+    text-align: center;
+}
+
+  .prices-swiper .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #d9d9d9;
+    opacity: 1;
+    margin: 0 6px !important;
+    display: inline-block;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+  
+  &-active {
+    background: #b5b6bc;
+  }
+  
+  &:hover {
+    background: #b5b6bc;
+  }
+  
+}
+.swiper-slide1 {
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) and (max-width: 1120px) {
@@ -821,4 +945,5 @@ body {
   .swiper-pagination-bullet-active {
     background-color: rgba(181, 182, 188, 1);
   }
+}
 }
