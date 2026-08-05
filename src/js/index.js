@@ -75,18 +75,30 @@ const menuBtn = document.getElementById('menu-btn');
   const closeBtn = document.getElementById('menu-close-btn');
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebar-overlay');
+  const burgerIcon = 'img/burger.svg';
+  const xburgerIcon = 'img/xburger.svg';
 
   if (menuBtn && sidebar) {
     menuBtn.addEventListener('click', function() {
       sidebar.classList.toggle('open');
       if (overlay) overlay.classList.add('active');
+      
+      if (closeBtn) {
+      closeBtn.src = xburgerIcon;
+      closeBtn.alt = 'xburger';
+    } 
     });
   }
+  
 
   if (closeBtn && sidebar) {
     closeBtn.addEventListener('click', function() {
       sidebar.classList.remove('open');
       if (overlay) overlay.classList.remove('active');
+      if (closeBtn) {
+        closeBtn.src = burgerIcon;
+        closeBtn.alt = 'burger';
+      }
     });
   }
 
@@ -94,5 +106,7 @@ const menuBtn = document.getElementById('menu-btn');
     overlay.addEventListener('click', function() {
       sidebar.classList.remove('open');
       overlay.classList.remove('active');
+      menuBtn.src = burgerIcon;
+      menuBtn.alt = 'burger';
     });
   }
