@@ -873,7 +873,7 @@ body {
   margin-top: 15px;
 }
 
-// --- Price Swiper (Mobile) ---
+
 .prices-swiper {
   display: none;
 
@@ -983,7 +983,7 @@ body {
   }
 }
 
-// --- Footer Info ---
+
 .infofooter {
   @include flex-between(20px);
   color: $color-text-secondary;
